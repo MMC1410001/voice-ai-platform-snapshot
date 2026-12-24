@@ -1,0 +1,16 @@
+services:
+  frontend:
+    build:
+      context: .
+      network: host   # same as --network=host in docker build
+    ports:
+      - "6080:80"
+    restart: always
+
+  backend:
+    build:
+      context: ./server
+      network: host
+    ports:
+      - "6001:8080"
+    restart: always
